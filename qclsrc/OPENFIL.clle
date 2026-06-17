@@ -1,0 +1,27 @@
+/* ===================================================================== */
+/*  Member   : OPENFIL   (IBM i / CL)                                     */
+/*  Source   : app/jcl/OPENFIL.jcl                                        */
+/*  Function : On z/OS this job used SDSF to issue CICS CEMT commands to  */
+/*             OPEN the CardDemo VSAM files to the online region before   */
+/*             the business day.                                          */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    There is no CICS file-open concept on IBM i: DB2 tables are always  */
+/*    available. This CL instead prepares the run environment: put the    */
+/*    CARDDEMO library on the list and ensure the files are journalled    */
+/*    so the online programs can run under commitment control.            */
+/*    (STRJRNPF is shown commented; run once at install, not every day.)  */
+/* ===================================================================== */
+             PGM
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+
+             /* One-time journaling setup for commitment control:         */
+             /* CRTJRNRCV JRNRCV(CARDDEMO/CDRCV0001)                       */
+             /* CRTJRN    JRN(CARDDEMO/CDJRN) JRNRCV(CARDDEMO/CDRCV0001)   */
+             /* STRJRNPF  FILE(CARDDEMO/ACCTDAT CARDDEMO/TRANSACT ...)     */
+             /*           JRN(CARDDEMO/CDJRN) IMAGES(*BOTH)                */
+
+             SNDPGMMSG  MSG('CardDemo environment ready (OPENFIL)')
+             ENDPGM

@@ -1,0 +1,14 @@
+/* ===================================================================== */
+/*  Member   : EXPORTBR  (IBM i / CL)   source: app/jcl/CBEXPORT.jcl      */
+/*  Function : Run the branch-migration export (CBEXPORT) -> IFS file.    */
+/* ===================================================================== */
+             PGM
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+             MKDIR      DIR('/home/carddemo')
+             MONMSG     MSGID(CPFA0000)
+             CALL       PGM(CARDDEMO/CBEXPORT)
+             SNDPGMMSG  MSG('Export written to /home/carddemo/EXPORT.DAT')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

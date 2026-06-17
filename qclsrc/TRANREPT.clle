@@ -1,0 +1,26 @@
+/* ===================================================================== */
+/*  Member   : TRANREPT  (IBM i / CL)                                     */
+/*  Source   : app/jcl/TRANREPT.jcl                                       */
+/*  Function : Transaction detail report. z/OS had two steps:            */
+/*             STEP05R EXEC PGM=SORT  (sort TRANSACT by key)             */
+/*             STEP10R EXEC PGM=CBTRN03C (DATEPARM start/end)            */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    The SORT step is dropped: the SQLRPGLE CBTRN03C selects with        */
+/*    ORDER BY internally, so a pre-sort is unnecessary.                  */
+/*    DATEPARM file (start/end dates)  -> &STRT / &END parameters,        */
+/*    matching what CORPT00C submits via SBMJOB.                          */
+/* ===================================================================== */
+             PGM        PARM(&STRT &END)
+             DCL        VAR(&STRT) TYPE(*CHAR) LEN(10)
+             DCL        VAR(&END)  TYPE(*CHAR) LEN(10)
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+
+             /* Report runs over the requested date range to CDPRT spool  */
+             CALL       PGM(CARDDEMO/CBTRN03C) PARM(&STRT &END)
+
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

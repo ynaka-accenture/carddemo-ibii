@@ -1,0 +1,15 @@
+/* ===================================================================== */
+/*  Member   : VFYTRN    (IBM i / CL)                                     */
+/*  Function : Run the daily-posting regression baseline (VRFTRN). Reports */
+/*             the expected posting count, reject-reason histogram and     */
+/*             per-account balance deltas that both CBTRN02C (Lift) and     */
+/*             CBTRN02S (Shift) must reproduce. Read-only; CDPRT output.    */
+/* ===================================================================== */
+             PGM
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+             CALL       PGM(CARDDEMO/VRFTRN)
+             SNDPGMMSG  MSG('Daily-posting baseline produced (VFYTRN)')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

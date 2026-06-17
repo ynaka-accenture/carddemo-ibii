@@ -1,0 +1,24 @@
+/* ===================================================================== */
+/*  Member   : INTCALC   (IBM i / CL)                                     */
+/*  Source   : app/jcl/INTCALC.jcl                                        */
+/*  Function : Interest calculator. z/OS STEP15 EXEC PGM=CBACT04C with    */
+/*             PARM='YYYYMMDD00' -> CALL CBACT04C.                        */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    STEPLIB / DD DISP=SHR allocations  -> library list (DB2 access);    */
+/*        the SQLRPGLE port reads/writes CARDDEMO tables directly, so the */
+/*        per-file DD statements are not needed.                          */
+/*    PARM='2022071800'                  -> processing date parameter.    */
+/* ===================================================================== */
+             PGM        PARM(&DATE)
+             DCL        VAR(&DATE) TYPE(*CHAR) LEN(10)
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)            /* already in list */
+
+             /* CBACT04C posts interest to TRANSACT and updates balances */
+             CALL       PGM(CARDDEMO/CBACT04C) PARM(&DATE)
+
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

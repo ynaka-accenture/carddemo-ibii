@@ -1,0 +1,52 @@
+/* ===================================================================== */
+/*  Member   : DUSRSEC   (IBM i / CL)                                     */
+/*  Source   : app/jcl/DUSRSECJ.jcl                                       */
+/*  Function : Create the user-security file from in-stream data. z/OS    */
+/*             IEBGENER wrote 5 admin + 5 regular users into USRSEC.PS.    */
+/*  Layout   : USERID(8) FIRST(20) LAST(20) PASSWORD(8) TYPE(1).          */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    IEBGENER in-stream -> CLRPFM + RUNSQL INSERTs into CARDDEMO.USRSEC. */
+/* ===================================================================== */
+             PGM
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+
+             CLRPFM     FILE(CARDDEMO/USRSEC)
+
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''ADMIN001'',''MARGARET'',''GOLD'',+
+                          ''PASSWORD'',''A'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''ADMIN002'',''RUSSELL'',''RUSSELL'',+
+                          ''PASSWORD'',''A'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''ADMIN003'',''RAYMOND'',''WHITMORE'',+
+                          ''PASSWORD'',''A'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''ADMIN004'',''EMMANUEL'',''CASGRAIN'',+
+                          ''PASSWORD'',''A'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''ADMIN005'',''GRANVILLE'',''LACHAPELLE'',+
+                          ''PASSWORD'',''A'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''USER0001'',''LAWRENCE'',''THOMAS'',+
+                          ''PASSWORD'',''U'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''USER0002'',''AJITH'',''KUMAR'',+
+                          ''PASSWORD'',''U'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''USER0003'',''LAURITZ'',''ALME'',+
+                          ''PASSWORD'',''U'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''USER0004'',''AVERARDO'',''MAZZI'',+
+                          ''PASSWORD'',''U'','' '')') COMMIT(*NONE)
+             RUNSQL     SQL('INSERT INTO CARDDEMO.USRSEC VALUES(+
+                          ''USER0005'',''LEE'',''TING'',+
+                          ''PASSWORD'',''U'','' '')') COMMIT(*NONE)
+
+             SNDPGMMSG  MSG('USRSEC loaded with 5 admin + 5 user records')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

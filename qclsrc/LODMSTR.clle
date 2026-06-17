@@ -1,0 +1,97 @@
+/* ===================================================================== */
+/*  Member   : LODMSTR   (IBM i / CL)                                     */
+/*  Source   : app/jcl/ACCTFILE/CARDFILE/CUSTFILE/XREFFILE/TRANFILE/      */
+/*             TCATBALF/DISCGRP/TRANTYPE/TRANCATG .jcl                     */
+/*  Function : Initial load of all CardDemo master tables. Each source    */
+/*             JCL ran three IDCAMS steps:                                 */
+/*               STEP05  DELETE  VSAM cluster (if present)                 */
+/*               STEP10  DEFINE  VSAM cluster                              */
+/*               STEP15  REPRO   seq data -> VSAM KSDS                     */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    DELETE/DEFINE cluster  -> the DB2 table already exists (CRTSCHEMA);  */
+/*                              CLRPFM clears it before reload.            */
+/*    REPRO seq -> VSAM       -> CPYFRMIMPF  import-file -> DB2 table.     */
+/*                                                                        */
+/*  The AWS sample data ships fixed-width with COBOL zoned-decimal        */
+/*  overpunch signs. The transfer step presents each file as a delimited  */
+/*  import (.csv) under &DIR; CPYFRMIMPF then maps fields to the table.    */
+/*  (For a raw record-image load instead, stage through a DDS file whose  */
+/*  numeric fields are zoned at the exact offsets, then INSERT ... SELECT, */
+/*  which converts zoned -> packed implicitly.)                           */
+/* ===================================================================== */
+             PGM        PARM(&DIR)
+             DCL        VAR(&DIR) TYPE(*CHAR) LEN(100) +
+                          VALUE('/home/carddemo/import')
+             DCL        VAR(&STMF) TYPE(*CHAR) LEN(160)
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+
+             /* ---- customers ---------------------------------------- */
+             CLRPFM     FILE(CARDDEMO/CUSTDAT)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/custdata.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/CUSTDAT) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- accounts ----------------------------------------- */
+             CLRPFM     FILE(CARDDEMO/ACCTDAT)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/acctdata.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/ACCTDAT) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- cards -------------------------------------------- */
+             CLRPFM     FILE(CARDDEMO/CARDDAT)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/carddata.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/CARDDAT) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- card cross-reference ----------------------------- */
+             CLRPFM     FILE(CARDDEMO/CARDXREF)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/cardxref.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/CARDXREF) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- transactions ------------------------------------- */
+             CLRPFM     FILE(CARDDEMO/TRANSACT)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/trandata.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/TRANSACT) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- category balances -------------------------------- */
+             CLRPFM     FILE(CARDDEMO/TCATBAL)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/tcatbal.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/TCATBAL) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- disclosure groups -------------------------------- */
+             CLRPFM     FILE(CARDDEMO/DISCGRP)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/discgrp.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/DISCGRP) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- transaction types -------------------------------- */
+             CLRPFM     FILE(CARDDEMO/TRANTYPE)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/trantype.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/TRANTYPE) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             /* ---- transaction categories --------------------------- */
+             CLRPFM     FILE(CARDDEMO/TRANCATG)
+             CHGVAR     VAR(&STMF) VALUE(&DIR *TCAT '/trancatg.csv')
+             CPYFRMIMPF FROMSTMF(&STMF) TOFILE(CARDDEMO/TRANCATG) +
+                          MBROPT(*REPLACE) RCDDLM(*ALL) +
+                          DTAFMT(*DLM) FLDDLM(',') STRDLM(*DBL)
+
+             SNDPGMMSG  MSG('CardDemo master load (LODMSTR) complete')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

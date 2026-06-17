@@ -1,0 +1,47 @@
+/* ===================================================================== */
+/*  Member   : TRANBKP   (IBM i / CL)                                     */
+/*  Source   : app/jcl/TRANBKP.jcl                                        */
+/*  Function : Back up the transaction file to a new GDG generation        */
+/*             (TRANFILE.GDG(+1)) on z/OS.                                  */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    GDG(+1) generation  -> a date-suffixed copy TRANBKPyymmdd in &LIB,   */
+/*    created with CRTDUPOBJ + CPYF. The generation counter data area      */
+/*    (TRANGDGCTR, from DEFGDG) is bumped so the run is auditable.         */
+/* ===================================================================== */
+             PGM        PARM(&LIB)
+             DCL        VAR(&LIB)  TYPE(*CHAR) LEN(10) VALUE('CARDDEMO')
+             DCL        VAR(&DATE) TYPE(*CHAR) LEN(6)
+             DCL        VAR(&BKP)  TYPE(*CHAR) LEN(10)
+             DCL        VAR(&CTR)  TYPE(*DEC)  LEN(7 0)
+             DCL        VAR(&CTRC) TYPE(*CHAR) LEN(7)
+
+             ADDLIBLE   LIB(&LIB)
+             MONMSG     MSGID(CPF2103)
+
+             /* derive yymmdd suffix from the job date */
+             RTVJOBA    DATE(&DATE)
+             CHGVAR     VAR(&BKP) VALUE('TRANBKP' *CAT &DATE)
+
+             /* bump the generation counter (GDG +1) */
+             RTVDTAARA  DTAARA(&LIB/TRANGDGCTR) RTNVAR(&CTR)
+             MONMSG     MSGID(CPF0000) EXEC(CHGVAR VAR(&CTR) VALUE(0))
+             CHGVAR     VAR(&CTR) VALUE(&CTR + 1)
+             CHGDTAARA  DTAARA(&LIB/TRANGDGCTR) VALUE(&CTR)
+             MONMSG     MSGID(CPF0000)
+
+             /* create the new generation as a duplicate of TRANSACT, then */
+             /* copy the current data into it                              */
+             DLTF       FILE(&LIB/&BKP)
+             MONMSG     MSGID(CPF2105)
+             CRTDUPOBJ  OBJ(TRANSACT) FROMLIB(&LIB) OBJTYPE(*FILE) +
+                          TOLIB(&LIB) NEWOBJ(&BKP) DATA(*NO)
+             CPYF       FROMFILE(&LIB/TRANSACT) TOFILE(&LIB/&BKP) +
+                          MBROPT(*REPLACE) CRTFILE(*NO)
+
+             CHGVAR     VAR(&CTRC) VALUE(&CTR)
+             SNDPGMMSG  MSG('TRANSACT backed up to ' *CAT &BKP +
+                          *TCAT ' (generation ' *CAT &CTRC *TCAT ')')
+             RMVLIBLE   LIB(&LIB)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

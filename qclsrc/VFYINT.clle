@@ -1,0 +1,16 @@
+/* ===================================================================== */
+/*  Member   : VFYINT    (IBM i / CL)                                     */
+/*  Function : Run the interest regression verifier (VRFINT), which shows  */
+/*             account-by-account where CBACT04C (Lift, defect-faithful)   */
+/*             and CBACT04S (Shift, corrected) differ, and the exact        */
+/*             monetary impact of the reproduced defect. Read-only; safe    */
+/*             to run any time. Output to the CDPRT spool.                  */
+/* ===================================================================== */
+             PGM
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+             CALL       PGM(CARDDEMO/VRFINT)
+             SNDPGMMSG  MSG('Interest regression report produced (VFYINT)')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

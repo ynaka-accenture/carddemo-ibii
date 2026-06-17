@@ -1,0 +1,26 @@
+# ------ IBM i build / object artifacts (never commit compiled objects) ------
+*.PGM
+*.FILE
+*.MODULE
+*.SRVPGM
+*.SAVF
+*.savf
+
+# ------ IFS runtime output produced by the batch jobs -----------------------
+# (statements, exports, import staging - generated, not source)
+/out/
+*.DAT
+STMT.TXT
+STMT.HTML
+
+# ------ editor / OS noise ---------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# ------ local notes ---------------------------------------------------------
+/scratch/
+*.local.md

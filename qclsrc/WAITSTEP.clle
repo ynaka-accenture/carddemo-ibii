@@ -1,0 +1,16 @@
+/* ===================================================================== */
+/*  Member   : WAITSTEP  (IBM i / CL)                                     */
+/*  Source   : app/jcl/WAITSTEP.jcl                                       */
+/*  Function : A timing/pacing step used between batch jobs on z/OS       */
+/*             (a dummy step that waited). -> DLYJOB on IBM i.            */
+/*  Parameter: &SECS  number of seconds to wait (default 30).            */
+/* ===================================================================== */
+             PGM        PARM(&SECS)
+             DCL        VAR(&SECS) TYPE(*CHAR) LEN(5) VALUE('30')
+             DCL        VAR(&N)    TYPE(*DEC)  LEN(5 0) VALUE(30)
+
+             CHGVAR     VAR(&N) VALUE(&SECS)
+             MONMSG     MSGID(CPF0000) EXEC(CHGVAR VAR(&N) VALUE(30))
+
+             DLYJOB     DLY(&N)
+             ENDPGM

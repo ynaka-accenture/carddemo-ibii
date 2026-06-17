@@ -1,0 +1,84 @@
+/* ===================================================================== */
+/*  Member   : DEFMQ     (IBM i / CL)                                     */
+/*  Source   : MQ object definitions from the authorization (COPAUA0C)    */
+/*             and account-inquiry (COACCT01) services + their CSD/CKTI    */
+/*             trigger setup on z/OS CICS+MQ.                              */
+/*  Function : Create the REQUEST/REPLY local queues and arrange trigger- */
+/*             driven start of the service programs when a request lands.  */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    MQSC DEFINE QLOCAL                 -> CRTMQMQ ... QTYPE(*LCL)        */
+/*    CKTI trigger (CICS)                -> trigger queue + process def +  */
+/*                                          STRMQMTRM trigger monitor      */
+/*    Run on the IBM MQ for i queue manager (default &QMGR).               */
+/*  Parameter: &QMGR  queue manager name (default CARDDEMO.QM)             */
+/* ===================================================================== */
+             PGM        PARM(&QMGR)
+             DCL        VAR(&QMGR) TYPE(*CHAR) LEN(48) +
+                          VALUE('CARDDEMO.QM')
+
+             /* ---- authorization service queues (COPAUA0C) ---------- */
+             CRTMQMQ    QNAME('CARDDEMO.AUTH.REQUEST') QTYPE(*LCL) +
+                          MQMNAME(&QMGR) +
+                          TEXT('Authorization request queue') +
+                          TRGENBL(*YES) TRGTYPE(*FIRST) +
+                          INITQNAME('CARDDEMO.INIT') +
+                          PRCNAME('CARDDEMO.AUTH.PRC')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+             CRTMQMQ    QNAME('CARDDEMO.AUTH.REPLY') QTYPE(*LCL) +
+                          MQMNAME(&QMGR) +
+                          TEXT('Authorization reply queue')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+
+             /* ---- account-inquiry service queues (COACCT01) -------- */
+             CRTMQMQ    QNAME('CARDDEMO.ACCT.REQUEST') QTYPE(*LCL) +
+                          MQMNAME(&QMGR) +
+                          TEXT('Account inquiry request queue') +
+                          TRGENBL(*YES) TRGTYPE(*FIRST) +
+                          INITQNAME('CARDDEMO.INIT') +
+                          PRCNAME('CARDDEMO.ACCT.PRC')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+             CRTMQMQ    QNAME('CARDDEMO.ACCT.REPLY') QTYPE(*LCL) +
+                          MQMNAME(&QMGR) +
+                          TEXT('Account inquiry reply queue')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+
+             /* ---- date service queues (CODATE01) ------------------- */
+             CRTMQMQ    QNAME('CARDDEMO.DATE.REQUEST') QTYPE(*LCL) +
+                          MQMNAME(&QMGR) +
+                          TEXT('Date service request queue') +
+                          TRGENBL(*YES) TRGTYPE(*FIRST) +
+                          INITQNAME('CARDDEMO.INIT') +
+                          PRCNAME('CARDDEMO.DATE.PRC')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+             CRTMQMQ    QNAME('CARDDEMO.DATE.REPLY') QTYPE(*LCL) +
+                          MQMNAME(&QMGR) +
+                          TEXT('Date service reply queue')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+
+             /* ---- initiation queue + process definitions ----------- */
+             CRTMQMQ    QNAME('CARDDEMO.INIT') QTYPE(*LCL) MQMNAME(&QMGR) +
+                          TEXT('Trigger initiation queue')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+             CRTMQMPRC  PRCNAME('CARDDEMO.AUTH.PRC') MQMNAME(&QMGR) +
+                          APPID('CALL PGM(CARDDEMO/COPAUA0C)') +
+                          APPTYPE(*OS400) +
+                          TEXT('Trigger COPAUA0C on request arrival')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+             CRTMQMPRC  PRCNAME('CARDDEMO.ACCT.PRC') MQMNAME(&QMGR) +
+                          APPID('CALL PGM(CARDDEMO/COACCT01)') +
+                          APPTYPE(*OS400) +
+                          TEXT('Trigger COACCT01 on request arrival')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+             CRTMQMPRC  PRCNAME('CARDDEMO.DATE.PRC') MQMNAME(&QMGR) +
+                          APPID('CALL PGM(CARDDEMO/CODATE01)') +
+                          APPTYPE(*OS400) +
+                          TEXT('Trigger CODATE01 on request arrival')
+             MONMSG     MSGID(CPF9897 AMQ0000)
+
+             /* ---- start the trigger monitor on the init queue ------ */
+             /* (normally submitted as a long-running job)              */
+             /* STRMQMTRM INITQNAME('CARDDEMO.INIT') MQMNAME(&QMGR)     */
+
+             SNDPGMMSG  MSG('CardDemo MQ queues + triggers defined (DEFMQ)')
+             ENDPGM

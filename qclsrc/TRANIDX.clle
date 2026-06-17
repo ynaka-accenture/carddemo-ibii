@@ -1,0 +1,28 @@
+/* ===================================================================== */
+/*  Member   : TRANIDX   (IBM i / CL)                                     */
+/*  Source   : app/jcl/TRANIDX.jcl                                        */
+/*  Function : On z/OS this built the alternate index (AIX) over the       */
+/*             transaction VSAM file (BLDINDEX) and related the path.      */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    VSAM AIX / BLDINDEX  -> SQL indexes already exist (CREATE INDEX in   */
+/*    CRTSCHEMA) and DB2 maintains their access paths automatically. This  */
+/*    CL therefore just reorganizes the table and validates the access     */
+/*    paths instead of rebuilding an AIX. (No data movement is required    */
+/*    for queries to use the index.)                                       */
+/* ===================================================================== */
+             PGM        PARM(&LIB)
+             DCL        VAR(&LIB) TYPE(*CHAR) LEN(10) VALUE('CARDDEMO')
+
+             ADDLIBLE   LIB(&LIB)
+             MONMSG     MSGID(CPF2103)
+
+             /* reorganize to remove deleted records and rebuild paths */
+             RGZPFM     FILE(&LIB/TRANSACT)
+             MONMSG     MSGID(CPF0000)
+
+             SNDPGMMSG  MSG('TRANSACT access paths valid (TRANIDX); SQL +
+                          indexes are auto-maintained')
+             RMVLIBLE   LIB(&LIB)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

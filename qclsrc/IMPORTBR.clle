@@ -1,0 +1,12 @@
+/* ===================================================================== */
+/*  Member   : IMPORTBR  (IBM i / CL)   source: app/jcl/CBIMPORT.jcl      */
+/*  Function : Run the branch-migration import (CBIMPORT) <- IFS file.    */
+/* ===================================================================== */
+             PGM
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+             CALL       PGM(CARDDEMO/CBIMPORT)
+             SNDPGMMSG  MSG('Import loaded from /home/carddemo/EXPORT.DAT')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

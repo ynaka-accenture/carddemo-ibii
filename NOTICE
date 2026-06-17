@@ -1,0 +1,22 @@
+CardDemo for IBM i
+Copyright 2026 (port authors / your organization)
+
+This product is a derivative work that ports the AWS Mainframe
+Modernization "CardDemo" sample application from z/OS (COBOL / CICS / BMS /
+VSAM / JCL / IMS / MQ) to IBM i (ILE RPG / SQLRPGLE / DB2 for i / DDS / CL).
+
+It includes and is derived from:
+
+  AWS Mainframe Modernization - CardDemo
+  Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+  Licensed under the Apache License, Version 2.0.
+  https://github.com/aws-samples/aws-mainframe-modernization-carddemo
+
+The original application logic, data layouts, screen flows, batch design and
+business rules originate from that project. This repository re-expresses them
+on IBM i while preserving the original behaviour (including one faithfully
+reproduced legacy defect in the interest calculator; see docs/ROADMAP.md).
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use these files except in compliance with the License. A copy of the License
+is provided in the LICENSE file.

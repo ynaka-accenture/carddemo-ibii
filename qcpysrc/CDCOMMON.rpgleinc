@@ -1,0 +1,36 @@
+      // ====================================================================
+      //  CDCOMMON : CardDemo shared COMMAREA  (faithful port of COCOM01Y)
+      //  z/OS CICS COMMAREA  ->  IBM i inter-program parameter data structure.
+      //  Each online program receives this by reference (CALLP), reproducing
+      //  the CICS XCTL COMMAREA hand-off (CDEMO-FROM/TO-PROGRAM, USER-TYPE,
+      //  PGM-CONTEXT ENTER/REENTER, and the account/card/customer carry-over).
+      //  /copy CARDDEMO/QCPYSRC,CDCOMMON
+      // ====================================================================
+      /if not defined(CDCOMMON_INC)
+      /define CDCOMMON_INC
+
+     D cdemo_commarea_t...
+     D                 ds                  qualified template
+     D   fromTranId                   4a
+     D   fromProgram                  8a
+     D   toTranId                     4a
+     D   toProgram                    8a
+     D   userId                       8a
+     D   userType                     1a                                  A=admin U=user
+     D   pgmContext                   1s 0                                 0=ENTER 1=REENTER
+     D   custId                       9s 0
+     D   custFName                   25a
+     D   custMName                  25a
+     D   custLName                  25a
+     D   acctId                      11s 0
+     D   acctStatus                   1a
+     D   cardNum                     16s 0
+     D   selTranId                   16a                                  selected tran id (CT00)
+     D   selUserId                    8a                                  selected user id (CU00)
+     D   selAuthDate                  5s 0                                selected auth key date (CP00)
+     D   selAuthTime                  9s 0                                selected auth key time (CP00)
+     D   selTrtType                   2a                                  selected tran type (CT4L)
+     D   lastMap                      7a
+     D   lastMapset                   7a
+
+      /endif

@@ -1,0 +1,22 @@
+/* ===================================================================== */
+/*  Member   : CLOSEFIL  (IBM i / CL)                                     */
+/*  Source   : app/jcl/CLOSEFIL.jcl                                       */
+/*  Function : Counterpart of OPENFIL. On z/OS this CLOSEd the CardDemo   */
+/*             VSAM files to the CICS region at end of day (CEMT via      */
+/*             SDSF).                                                      */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    No CICS file-close concept; this CL just tidies the run environment.*/
+/*    Journaling normally stays active, so ENDJRNPF is shown commented.   */
+/* ===================================================================== */
+             PGM
+
+             /* End-of-day teardown (journaling usually left active):     */
+             /* ENDJRNPF FILE(CARDDEMO/ACCTDAT CARDDEMO/TRANSACT ...)      */
+             /*          JRN(CARDDEMO/CDJRN)                               */
+
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+
+             SNDPGMMSG  MSG('CardDemo environment closed (CLOSEFIL)')
+             ENDPGM

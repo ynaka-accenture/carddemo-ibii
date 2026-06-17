@@ -1,0 +1,27 @@
+/* ===================================================================== */
+/*  Member   : DEFGDG    (IBM i / CL)   covers DEFGDGB.jcl + DEFGDGD.jcl  */
+/*  Function : On z/OS these IDCAMS jobs DEFINEd GDG base entries so that  */
+/*             later steps could write GDG generations (+1) of the daily   */
+/*             transaction backup / detail files.                          */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    There is no GDG object on IBM i. Generations are emulated with a     */
+/*    date-suffix naming convention (FILE name + YYMMDD) plus a small      */
+/*    *DEC data area that records the current generation number, so jobs   */
+/*    like TRANBKP can derive the next generation name deterministically.  */
+/*    This CL (re)creates that counter data area, the IBM i analogue of    */
+/*    "DEFINE GDG BASE ... LIMIT(n)".                                      */
+/*  Parameter: &LIB target library (default CARDDEMO)                      */
+/* ===================================================================== */
+             PGM        PARM(&LIB)
+             DCL        VAR(&LIB) TYPE(*CHAR) LEN(10) VALUE('CARDDEMO')
+
+             /* generation counter (the GDG "base") */
+             DLTDTAARA  DTAARA(&LIB/TRANGDGCTR)
+             MONMSG     MSGID(CPF2105)             /* not found - ok */
+             CRTDTAARA  DTAARA(&LIB/TRANGDGCTR) TYPE(*DEC) LEN(7 0) +
+                          VALUE(0) +
+                          TEXT('CardDemo transaction backup GDG counter')
+
+             SNDPGMMSG  MSG('GDG base emulated (DEFGDG): TRANGDGCTR created')
+             ENDPGM

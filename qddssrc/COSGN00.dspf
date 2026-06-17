@@ -1,0 +1,49 @@
+     A*%%TS  CardDemo COSGN00 - Login screen (port of bms/COSGN00.bms)
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CF03(03 'Exit')
+     A                                      INDARA
+     A          R SGNREC
+     A                                      BLINK
+     A                                  1  2'Tran :'COLOR(BLU)
+     A            TRNNAME        4A  O  1  9COLOR(BLU)
+     A            TITLE01       40A  O  1 21COLOR(YLW)
+     A                                  1 65'Date :'COLOR(BLU)
+     A            CURDATE        8A  O  1 72COLOR(BLU)
+     A                                  2  2'Prog :'COLOR(BLU)
+     A            PGMNAME        8A  O  2  9COLOR(BLU)
+     A            TITLE02       40A  O  2 21COLOR(YLW)
+     A                                  2 65'Time :'COLOR(BLU)
+     A            CURTIME        8A  O  2 72COLOR(BLU)
+     A                                  3  2'AppID:'COLOR(BLU)
+     A            APPLID         8A  O  3  9COLOR(BLU)
+     A                                  3 65'SysID:'COLOR(BLU)
+     A            SYSID          8A  O  3 72COLOR(BLU)
+     A                                  5  7'This is a Credit Card Demo Appl-
+     A                                       ication for Mainframe Moderniza-
+     A                                       tion'COLOR(WHT)
+     A                                  7 22'+======================================+'
+     A                                  8 22'|%%%%%%%  NATIONAL RESERVE NOTE  %%%%%%%|'
+     A                                  9 22'|%(1)  THE UNITED STATES OF KICSLAND-
+     A                                        (1)%|'
+     A                                 10 22'|%$$              ___       *******-
+     A                                       *  $$%|'
+     A                                 11 22'|%$    {x}       (o o)              -
+     A                                          $%|'
+     A                                 12 22'|%$     ******  (  V  )      O N E  -
+     A                                         $%|'
+     A                                 13 22'|%(1)          ---m-m---            -
+     A                                       (1)%|'
+     A                                 14 22'|%%~~~~~~~~~~~ ONE DOLLAR ~~~~~~~~~~-
+     A                                       ~~%%|'
+     A                                 15 22'+======================================+'
+     A                                 17 17'Type your User ID and Password, t-
+     A                                       hen press ENTER:'COLOR(TRQ)
+     A                                 19 30'User ID     :'COLOR(TRQ)
+     A            USERID         8A  B  19 44COLOR(GRN)
+     A  41                                  DSPATR(PC)
+     A                                 19 53'(8 Char)'COLOR(BLU)
+     A                                 20 30'Password    :'COLOR(TRQ)
+     A            PASSWD         8A  I  20 44COLOR(GRN)DSPATR(ND)
+     A                                 20 53'(8 Char)'COLOR(BLU)
+     A            ERRMSG        78A  O  23  2COLOR(RED)DSPATR(BL)
+     A                                 24  2'ENTER=Sign-on  F3=Exit'COLOR(YLW)

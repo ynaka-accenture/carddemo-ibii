@@ -1,0 +1,45 @@
+     A*%%TS  CardDemo COCRDLI - Card List (port of bms/COCRDLI.bms)
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CF03(03 'Exit')
+     A                                      CF07(07 'Backward')
+     A                                      CF08(08 'Forward')
+     A                                      INDARA
+     A          R CRDSFL                    SFL
+     A            CRDSEL         1A  B  ROW  4COLOR(GRN)
+     A            ACCTNO        11A  O  ROW  9COLOR(BLU)
+     A            CRDNUM        16A  O  ROW 24COLOR(TRQ)
+     A            CRDSTS         1A  O  ROW 45COLOR(GRN)
+     A          R CRDCTL                    SFLCTL(CRDSFL)
+     A                                      SFLSIZ(0008)
+     A                                      SFLPAG(0007)
+     A                                      OVERLAY
+     A  30                                  SFLDSP
+     A  31                                  SFLDSPCTL
+     A  N30                                 SFLCLR
+     A  32                                  SFLEND(*MORE)
+     A            ROW            3S 0H      SFLRCDNBR
+     A                                  1  2'Tran :'COLOR(BLU)
+     A            TRNNAME        4A  O  1  9COLOR(BLU)
+     A            TITLE01       40A  O  1 21COLOR(YLW)
+     A                                  1 65'Date :'COLOR(BLU)
+     A            CURDATE        8A  O  1 72COLOR(BLU)
+     A                                  2  2'Prog :'COLOR(BLU)
+     A            PGMNAME        8A  O  2  9COLOR(BLU)
+     A            TITLE02       40A  O  2 21COLOR(YLW)
+     A                                  2 65'Time :'COLOR(BLU)
+     A            CURTIME        8A  O  2 72COLOR(BLU)
+     A                                  4 30'List Credit Cards'COLOR(NEUTRAL)DSPATR(UL)
+     A                                  5  2'Account:'COLOR(TRQ)
+     A            ACCTSID       11A  B  5 11COLOR(GRN)CHECK(RZ)
+     A                                  5 30'Card Number:'COLOR(TRQ)
+     A            CARDSID       16A  B  5 43COLOR(GRN)CHECK(RZ)
+     A                                  5 66'Page:'COLOR(TRQ)
+     A            PAGENO         3S 0O  5 72COLOR(BLU)EDTCDE(Z)
+     A                                  7  4'Sel'COLOR(NEUTRAL)
+     A                                  7  9'Account No'COLOR(NEUTRAL)
+     A                                  7 24'Card Number'COLOR(NEUTRAL)
+     A                                  7 44'Sts'COLOR(NEUTRAL)
+     A            INFOMSG       45A  O 22  2COLOR(BLU)
+     A            ERRMSG        78A  O 23  2COLOR(RED)DSPATR(BL)
+     A                                 24  2'S=View U=Update  ENTER=Filter  F-
+     A                                       3=Exit F7=Bkwd F8=Fwd'COLOR(YLW)

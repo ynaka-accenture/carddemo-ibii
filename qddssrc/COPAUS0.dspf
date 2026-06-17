@@ -1,0 +1,48 @@
+     A*%%TS  CardDemo COPAUS0 - Pending Authorization Summary (COPAU00.bms)
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CF03(03 'Exit')
+     A                                      CF07(07 'Backward')
+     A                                      CF08(08 'Forward')
+     A                                      INDARA
+     A          R PAUSFL                    SFL
+     A            PSEL           1A  B  ROW  3COLOR(GRN)
+     A            PAUDATE        8A  O  ROW  7COLOR(TRQ)
+     A            PAUTIME        8A  O  ROW 17COLOR(TRQ)
+     A            PAUAMT        13A  O  ROW 28COLOR(GRN)
+     A            PAURESP        2A  O  ROW 44COLOR(BLU)
+     A            PAUMATCH       1A  O  ROW 52COLOR(BLU)
+     A            PAUFRAUD       1A  O  ROW 60COLOR(RED)
+     A          R PAUCTL                    SFLCTL(PAUSFL)
+     A                                      SFLSIZ(0006)
+     A                                      SFLPAG(0005)
+     A                                      OVERLAY
+     A  30                                  SFLDSP
+     A  31                                  SFLDSPCTL
+     A  N30                                 SFLCLR
+     A  32                                  SFLEND(*MORE)
+     A            ROW            3S 0H      SFLRCDNBR
+     A                                  1  2'Tran :'COLOR(BLU)
+     A            TRNNAME        4A  O  1  9COLOR(BLU)
+     A            TITLE01       40A  O  1 21COLOR(YLW)
+     A                                  1 65'Date :'COLOR(BLU)
+     A            CURDATE        8A  O  1 72COLOR(BLU)
+     A                                  2  2'Prog :'COLOR(BLU)
+     A            PGMNAME        8A  O  2  9COLOR(BLU)
+     A            TITLE02       40A  O  2 21COLOR(YLW)
+     A                                  2 65'Time :'COLOR(BLU)
+     A            CURTIME        8A  O  2 72COLOR(BLU)
+     A                                  4 24'Pending Authorization Summary'COLOR(NEUTRAL)DSPATR(UL)
+     A                                  5  2'Account ID:'COLOR(TRQ)
+     A            ACCTID        11A  B  5 14COLOR(GRN)CHECK(RZ)DSPATR(PC)
+     A                                  5 66'Page:'COLOR(TRQ)
+     A            PAGENUM        8S 0O  5 72COLOR(BLU)EDTCDE(Z)
+     A                                  6  3'S'COLOR(NEUTRAL)
+     A                                  6  7'AuthDate'COLOR(NEUTRAL)
+     A                                  6 17'AuthTime'COLOR(NEUTRAL)
+     A                                  6 31'Apprvd Amt'COLOR(NEUTRAL)
+     A                                  6 43'Rsp'COLOR(NEUTRAL)
+     A                                  6 50'Match'COLOR(NEUTRAL)
+     A                                  6 58'Fraud'COLOR(NEUTRAL)
+     A            ERRMSG        78A  O 23  2COLOR(RED)DSPATR(BL)
+     A                                 24  2'S=Detail ENTER=Search F3=Exit F7=-
+     A                                       Bkwd F8=Fwd'COLOR(YLW)

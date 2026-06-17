@@ -1,0 +1,27 @@
+/* ===================================================================== */
+/*  Member   : CREASTMT  (IBM i / CL)                                     */
+/*  Source   : app/jcl/CREASTMT.jcl                                       */
+/*  Function : Create account statements. z/OS ran CBSTM03A over the      */
+/*             transaction data producing plain-text and HTML statements.  */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    QSAM STMT/HTML DD output -> IFS stream files written by CBSTM03A     */
+/*        (/home/carddemo/STMT.TXT, STMT.HTML). Ensure the directory       */
+/*        exists, then CALL the program.                                   */
+/* ===================================================================== */
+             PGM
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+
+             /* make sure the IFS output directory exists */
+             MKDIR      DIR('/home/carddemo')
+             MONMSG     MSGID(CPFA0000)            /* already exists - ok */
+
+             CALL       PGM(CARDDEMO/CBSTM03A)
+
+             SNDPGMMSG  MSG('Statements created in /home/carddemo +
+                          (CREASTMT)')
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

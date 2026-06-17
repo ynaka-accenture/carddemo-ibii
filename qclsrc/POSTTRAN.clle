@@ -1,0 +1,22 @@
+/* ===================================================================== */
+/*  Member   : POSTTRAN  (IBM i / CL)                                     */
+/*  Source   : app/jcl/POSTTRAN.jcl                                       */
+/*  Function : Daily transaction posting. z/OS STEP15 EXEC PGM=CBTRN02C.  */
+/*             Reads DALYTRAN, posts to TRANSACT, updates TCATBAL/ACCTDAT,*/
+/*             rejects go to the reject report.                           */
+/*                                                                        */
+/*  z/OS -> IBM i                                                         */
+/*    DALYREJS DD DISP=(NEW,CATLG,DELETE)  -> reject lines to CDPRT spool */
+/*    All file DDs (DISP=SHR)              -> DB2 tables via SQL.         */
+/* ===================================================================== */
+             PGM
+
+             ADDLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2103)
+
+             /* Post the day's transactions (commit-controlled per record) */
+             CALL       PGM(CARDDEMO/CBTRN02C)
+
+             RMVLIBLE   LIB(CARDDEMO)
+             MONMSG     MSGID(CPF2104)
+             ENDPGM

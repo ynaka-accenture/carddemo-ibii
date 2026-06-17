@@ -1,0 +1,44 @@
+     A*%%TS  CardDemo COTRN00 - Transaction List (port of bms/COTRN00.bms)
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CF03(03 'Exit')
+     A                                      CF07(07 'Backward')
+     A                                      CF08(08 'Forward')
+     A                                      INDARA
+     A          R TRNSFL                    SFL
+     A            TRNSEL         1A  B  ROW  4COLOR(GRN)
+     A            TRNID         16A  O  ROW  7COLOR(TRQ)
+     A            TDATE         10A  O  ROW 25COLOR(BLU)
+     A            TDESC         26A  O  ROW 37COLOR(GRN)
+     A            TAMT          15A  O  ROW 64COLOR(GRN)
+     A          R TRNCTL                    SFLCTL(TRNSFL)
+     A                                      SFLSIZ(0011)
+     A                                      SFLPAG(0010)
+     A                                      OVERLAY
+     A  30                                  SFLDSP
+     A  31                                  SFLDSPCTL
+     A  N30                                 SFLCLR
+     A  32                                  SFLEND(*MORE)
+     A            ROW            3S 0H      SFLRCDNBR
+     A                                  1  2'Tran :'COLOR(BLU)
+     A            TRNNAME        4A  O  1  9COLOR(BLU)
+     A            TITLE01       40A  O  1 21COLOR(YLW)
+     A                                  1 65'Date :'COLOR(BLU)
+     A            CURDATE        8A  O  1 72COLOR(BLU)
+     A                                  2  2'Prog :'COLOR(BLU)
+     A            PGMNAME        8A  O  2  9COLOR(BLU)
+     A            TITLE02       40A  O  2 21COLOR(YLW)
+     A                                  2 65'Time :'COLOR(BLU)
+     A            CURTIME        8A  O  2 72COLOR(BLU)
+     A                                  4 30'List Transactions'COLOR(NEUTRAL)DSPATR(UL)
+     A                                  5  2'Search Tran ID:'COLOR(TRQ)
+     A            TRNIDIN       16A  B  5 18COLOR(GRN)
+     A                                  5 66'Page:'COLOR(TRQ)
+     A            PAGENUM        8S 0O  5 72COLOR(BLU)EDTCDE(Z)
+     A                                  7  4'Sel'COLOR(NEUTRAL)
+     A                                  7  8'Transaction ID'COLOR(NEUTRAL)
+     A                                  7 26'Date'COLOR(NEUTRAL)
+     A                                  7 39'Description'COLOR(NEUTRAL)
+     A                                  7 68'Amount'COLOR(NEUTRAL)
+     A            ERRMSG        78A  O 23  2COLOR(RED)DSPATR(BL)
+     A                                 24  2'S=View  ENTER=Search  F3=Exit F7-
+     A                                       =Bkwd F8=Fwd'COLOR(YLW)

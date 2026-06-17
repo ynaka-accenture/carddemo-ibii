@@ -1,0 +1,40 @@
+     A*%%TS  CardDemo COTRTLI - Transaction Type List (COTRTLI.bms)
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CF03(03 'Exit')
+     A                                      CF07(07 'Backward')
+     A                                      CF08(08 'Forward')
+     A                                      INDARA
+     A          R TRTSFL                    SFL
+     A            TRTSEL         1A  B  ROW  4COLOR(GRN)
+     A            TRTTYP         2A  O  ROW  9COLOR(TRQ)
+     A            TRTYPD        50A  O  ROW 16COLOR(GRN)
+     A          R TRTCTL                    SFLCTL(TRTSFL)
+     A                                      SFLSIZ(0008)
+     A                                      SFLPAG(0007)
+     A                                      OVERLAY
+     A  30                                  SFLDSP
+     A  31                                  SFLDSPCTL
+     A  N30                                 SFLCLR
+     A  32                                  SFLEND(*MORE)
+     A            ROW            3S 0H      SFLRCDNBR
+     A                                  1  2'Tran :'COLOR(BLU)
+     A            TRNNAME        4A  O  1  9COLOR(BLU)
+     A            TITLE01       40A  O  1 21COLOR(YLW)
+     A                                  1 65'Date :'COLOR(BLU)
+     A            CURDATE        8A  O  1 72COLOR(BLU)
+     A                                  2  2'Prog :'COLOR(BLU)
+     A            PGMNAME        8A  O  2  9COLOR(BLU)
+     A            TITLE02       40A  O  2 21COLOR(YLW)
+     A                                  2 65'Time :'COLOR(BLU)
+     A            CURTIME        8A  O  2 72COLOR(BLU)
+     A                                  4 28'Transaction Type List'COLOR(NEUTRAL)DSPATR(UL)
+     A                                  5  2'Search Type:'COLOR(TRQ)
+     A            TRTYPE         2A  B  5 15COLOR(GRN)
+     A                                  5 66'Page:'COLOR(TRQ)
+     A            PAGENO         8S 0O  5 72COLOR(BLU)EDTCDE(Z)
+     A                                  6  4'Sel'COLOR(NEUTRAL)
+     A                                  6  9'Type'COLOR(NEUTRAL)
+     A                                  6 16'Description'COLOR(NEUTRAL)
+     A            ERRMSG        78A  O 23  2COLOR(RED)DSPATR(BL)
+     A                                 24  2'U=Update D=Delete ENTER=Search F3-
+     A                                       =Exit F7=Bkwd F8=Fwd'COLOR(YLW)
